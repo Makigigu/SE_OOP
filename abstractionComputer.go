@@ -2,41 +2,66 @@ package main
 
 import "fmt"
 
-type (
-	Keyboard interface {
-		Input()
-	}
-
-	MechanicalKeyboard struct {
-		SwitchType string
-		Size       string
-		OS         string
-	}
-
-	NormalKeyboard struct {
-		IsCanPress bool
-	}
-)
-
-func (m MechanicalKeyboard) Input() {
-	fmt.Println("Pressing the key on the mechanical keyboard: ", m.SwitchType, m.Size, m.OS)
+// Interface
+type Computer interface {
+	Run()
 }
 
-func (m NormalKeyboard) Input() {
-	fmt.Println("Pressing the key on the keyboard")
+// Notebook Computer struct
+type NotebookComputer struct {
+	Brand       string
+	CPU         string
+	RAM         string
+	OS          string
+	BatteryLife string
+}
+
+// Desktop Computer struct
+type DesktopComputer struct {
+	Brand    string
+	CPU      string
+	GPU      string
+	RAM      string
+	OS       string
+	CaseType string
+}
+
+// Implement interface
+func (n NotebookComputer) Run() {
+	fmt.Printf("Running Notebook [%s, %s CPU, %s RAM, %s, Battery: %s]\n",
+		n.Brand, n.CPU, n.RAM, n.OS, n.BatteryLife)
+}
+
+func (d DesktopComputer) Run() {
+	fmt.Printf("Running Desktop [%s, %s CPU, %s GPU, %s RAM, %s, Case: %s]\n",
+		d.Brand, d.CPU, d.GPU, d.RAM, d.OS, d.CaseType)
 }
 
 func main() {
-	mechanicalKeyboard := MechanicalKeyboard{
-		SwitchType: "Akko Cream Yellow Magnetic Switch",
-		Size:       "75%",
-		OS:         "Windows,MacOS",
+	// สร้างคอมพิวเตอร์แต่ละประเภท
+	notebook := NotebookComputer{
+		Brand:       "Dell XPS",
+		CPU:         "Intel Core i7",
+		RAM:         "16GB",
+		OS:          "Windows 11",
+		BatteryLife: "10 hours",
 	}
 
-	normalKeyboard := NormalKeyboard{
-		IsCanPress: true,
+	desktop := DesktopComputer{
+		Brand:    "Custom Build",
+		CPU:      "AMD Ryzen 9",
+		GPU:      "NVIDIA RTX 4080",
+		RAM:      "32GB",
+		OS:       "Windows 11 Pro",
+		CaseType: "Mid Tower",
 	}
 
-	mechanicalKeyboard.Input()
-	normalKeyboard.Input()
+	// ใช้ interface
+	var computers []Computer
+	computers = append(computers, notebook, desktop)
+
+	// รันคอมพิวเตอร์แต่ละเครื่อง
+	for _, c := range computers {
+		c.Run()
+	}
 }
